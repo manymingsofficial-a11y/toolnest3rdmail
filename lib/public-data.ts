@@ -1,6 +1,10 @@
 import { supabaseServer } from '@/lib/supabase-server';
 import type { Tool, Category } from '@/lib/data';
 
+function supabaseConfigured(): boolean {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+}
+
 export type PublicTool = Tool;
 export type PublicCategory = Category;
 
@@ -123,6 +127,7 @@ function mapBlogPost(r: BlogRow): PublicBlogPost {
 }
 
 export async function fetchTools(): Promise<PublicTool[]> {
+  if (!supabaseConfigured()) return [];
   const { data, error } = await supabaseServer
     .from('admin_tools')
     .select('slug, name, description, category, icon_name, gradient, badge, is_new, popularity, added_days_ago, keywords')
@@ -135,6 +140,7 @@ export async function fetchTools(): Promise<PublicTool[]> {
 }
 
 export async function fetchCategories(): Promise<PublicCategory[]> {
+  if (!supabaseConfigured()) return [];
   const { data, error } = await supabaseServer
     .from('admin_categories')
     .select('slug, name, count, icon_name, gradient, description, sort_order')
@@ -145,6 +151,7 @@ export async function fetchCategories(): Promise<PublicCategory[]> {
 }
 
 export async function fetchBlogPosts(): Promise<PublicBlogPost[]> {
+  if (!supabaseConfigured()) return [];
   const { data, error } = await supabaseServer
     .from('admin_blog_posts')
     .select('slug, title, description, category, tags, author, published_at, updated_at_text, reading_time, featured_image, content')
@@ -156,6 +163,7 @@ export async function fetchBlogPosts(): Promise<PublicBlogPost[]> {
 }
 
 export async function fetchBlogPost(slug: string): Promise<PublicBlogPost | null> {
+  if (!supabaseConfigured()) return null;
   const { data, error } = await supabaseServer
     .from('admin_blog_posts')
     .select('slug, title, description, category, tags, author, published_at, updated_at_text, reading_time, featured_image, content')
@@ -168,6 +176,7 @@ export async function fetchBlogPost(slug: string): Promise<PublicBlogPost | null
 }
 
 export async function fetchSiteSettings(): Promise<PublicSiteSettings | null> {
+  if (!supabaseConfigured()) return null;
   const { data, error } = await supabaseServer
     .from('admin_site_settings')
     .select('website_name, logo, favicon, contact_email, social_links')
@@ -191,6 +200,7 @@ export async function fetchSiteSettings(): Promise<PublicSiteSettings | null> {
 }
 
 export async function fetchHomepageSettings(): Promise<PublicHomepageSettings | null> {
+  if (!supabaseConfigured()) return null;
   const { data, error } = await supabaseServer
     .from('admin_homepage_settings')
     .select('hero_title, hero_subtitle, hero_badge, featured_tool_slugs, trending_tool_slugs, recent_tool_slugs, popular_tool_slugs, footer_text')
@@ -252,6 +262,7 @@ export function invalidateSearchCache() {
 }
 
 export async function fetchSeoSettings(): Promise<PublicSeoSettings | null> {
+  if (!supabaseConfigured()) return null;
   const { data, error } = await supabaseServer
     .from('admin_seo_settings')
     .select('default_title, default_description, default_keywords, canonical_base_url, og_site_name, og_locale, og_default_image, twitter_handle, twitter_card_type, robots_txt, sitemap_enabled, json_ld_enabled')

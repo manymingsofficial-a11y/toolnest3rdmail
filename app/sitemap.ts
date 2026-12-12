@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/contact`, lastModified: new Date('2025-09-01'), changeFrequency: 'monthly', priority: 0.4 },
     { url: `${SITE_URL}/privacy-policy`, lastModified: new Date('2025-08-01'), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified: new Date('2025-08-01'), changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/disclaimer`, lastModified: new Date('2026-12-12'), changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   const [dbTools, dbBlogPosts] = await Promise.all([

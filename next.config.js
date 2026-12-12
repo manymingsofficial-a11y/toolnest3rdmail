@@ -15,6 +15,13 @@ const nextConfig = {
     config.parallelism = 1;
     return config;
   },
+  // Reduce static-generation worker count to avoid memory exhaustion
+  // in constrained build environments (sandbox/CI with ~4GB RAM).
+  experimental: {
+    workerThreads: false,
+    cpus: 1,
+  },
+  staticPageGenerationTimeout: 300,
   async redirects() {
     return [
       // ai-writing-assistant (10 tools)

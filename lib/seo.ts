@@ -19,11 +19,7 @@ export function generateOrganizationJsonLd() {
     url: SITE_URL,
     logo: SITE_LOGO,
     description: SITE_DESCRIPTION,
-    sameAs: [
-      'https://twitter.com/toolnest',
-      'https://github.com/toolnest',
-      'https://www.linkedin.com/company/toolnest',
-    ],
+    sameAs: [],
   };
 }
 

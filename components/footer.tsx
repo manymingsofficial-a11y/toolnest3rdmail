@@ -16,6 +16,7 @@ const quickLinks = [
 const legalLinks = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms of Service', href: '/terms' },
+  { label: 'Disclaimer', href: '/disclaimer' },
 ];
 
 const defaultSocials: { icon: typeof Twitter; label: string; href: string }[] = [];
