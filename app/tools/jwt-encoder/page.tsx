@@ -16,25 +16,28 @@ export default function JwtEncoderPage() {
       relatedSlugs={relatedSlugs}
       blurColor="bg-purple-400/20"
       seo={{
-        whatIs: `The JWT Encoder is a free online tool that works entirely in your browser. ToolNest's JWT Encoder lets you create jwt tokens from header and payload json. All processing happens locally — no uploads, no registration, no watermarks.`,
+        whatIs: `This tool builds a JSON Web Token from the parts you provide. You edit the header and payload as plain JSON, optionally type a secret, and the tool assembles a real JWT: both JSON objects are encoded as Base64url and joined with a dot. If you supply a secret, the tool signs the token with HMAC-SHA256 using your browser's cryptography engine, producing a genuine three-part token whose signature matches what a server using the same secret would calculate. It is aimed at developers who need test tokens for local work — for example, creating a payload with a chosen expiry to check how an application behaves. Tokens made here are for testing and learning: nothing is sent to a server, but also nothing stops you from making a token whose claims are not true, which is exactly why servers verify signatures against their own keys.`,
         howTo: [
-        'Upload or enter your input data.',
-        'Adjust any settings if needed.',
-        'Click the action button to process.',
-        'Download or copy your result.',
-      ],
+          'Edit the header JSON on the left. It starts with {"alg": "HS256", "typ": "JWT"}.',
+          'Edit the payload JSON on the right to hold the claims you want, such as "sub", "name", or an "exp" timestamp.',
+          'Optionally type a secret. Leaving it empty produces an unsigned token with an empty signature.',
+          'Click "Encode JWT". The finished token appears below.',
+          'Copy the token and paste it into your application, or inspect it with the JWT Decoder tool.',
+        ],
         benefits: [
-        { title: 'Free and unlimited', description: 'Use this tool as many times as you want, completely free with no sign-up required.' },
-        { title: 'Privacy first', description: 'All processing happens in your browser. Your data never leaves your device.' },
-        { title: 'Fast and easy', description: 'No learning curve. Open the tool, use it, and get your result instantly.' },
-        { title: 'Works on any device', description: 'Fully responsive and works on desktop, tablet, and mobile browsers.' },
-      ],
+          { title: 'Real HMAC-SHA256 signatures', description: 'With a secret entered, the signature is computed with genuine Web Crypto — the resulting token is structurally identical to one issued by a real server using the same secret.' },
+          { title: 'Sensible defaults', description: 'The header and payload start pre-filled with a typical HS256 token, so you can create a working example immediately and then change only what you need.' },
+          { title: 'Useful JSON errors', description: 'If either JSON block has a syntax error, the parser\'s message is shown, pointing you to the exact problem instead of failing silently.' },
+          { title: 'Everything stays local', description: 'Your header, payload, and signing secret never leave the browser tab. Nothing is transmitted, stored, or logged.' },
+        ],
         faqs: [
-        { q: 'Is the JWT Encoder free to use?', a: 'Yes, it is completely free with no limits, no registration, and no watermarks.' },
-        { q: 'Does the tool upload my data?', a: 'No. All processing happens locally in your browser. Your data is never sent to a server.' },
-        { q: 'Does the JWT Encoder work on mobile?', a: 'Yes, the tool is fully responsive and works on any modern mobile browser.' },
-        { q: 'Do I need to create an account?', a: 'No account is needed. Just open the tool and start using it immediately.' },
-      ],
+          { q: 'Can I use the tokens this creates to log in to a real website?', a: 'No, and this tool is not for that. A token is only accepted when its signature verifies against the server\'s own secret key, which only the issuing service knows.' },
+          { q: 'What happens if I leave the secret empty?', a: 'You get a token with an empty signature section after the last dot. It decodes normally with the JWT Decoder but no server should ever accept it, since the "alg" header would still claim HS256.' },
+          { q: 'Does it support RS256 or other asymmetric algorithms?', a: 'No. The signing engine implements HMAC with SHA-256 only, which matches the default header the tool starts with. Manually changing "alg" to another value will not change how the signature is computed.' },
+          { q: 'Why does my token end with a dot and nothing after it?', a: 'That is the empty signature of an unsigned token. Enter a secret and encode again to get a complete three-part token.' },
+          { q: 'What should I put in the "exp" claim?', a: 'It is a Unix timestamp in seconds. Use the Timestamp Converter tool to turn a date into that number, then paste it into your payload.' },
+          { q: 'Is typing a real production secret here risky?', a: 'The tool never sends it anywhere, but secrets should stay in your team\'s secure storage. For production work, sign tokens inside your own backend instead of a browser page.' },
+        ],
       }}
     >
       <JwtEncoder />
