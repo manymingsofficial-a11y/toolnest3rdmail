@@ -183,10 +183,32 @@ const LIMITED_TOOLS: string[] = [
 // Public site pages - no ads, indexed (listed in sitemap, metadata index: true)
 const INDEXED_REFERENCE_PAGES: string[] = ['about', 'contact', 'privacy-policy', 'terms'];
 
+// Category-hub slugs. These are category identifiers, not tool pages. If one ever
+// surfaces as a tool row (DB or static), it would render fallback-generated
+// replicated content — block ads and indexing for it.
+const CATEGORY_HUB_SLUGS: string[] = [
+  'pdf-tools', 'image-tools', 'qr-tools', 'seo-tools', 'ai-tools', 'text-tools',
+  'developer-tools', 'calculators', 'converters', 'security-tools', 'video-tools',
+  'audio-tools', 'office-tools', 'design-tools', 'web-utilities', 'productivity',
+];
+
 // Private or utility pages - no ads, noindex
 const NOINDEX_REFERENCE_PAGES: string[] = ['favorites', 'recent', 'search'];
 
 export function classifyTool(slug: string): ToolClassification {
+  // Check category-hub slugs first — never treat them as tool pages
+  if (CATEGORY_HUB_SLUGS.includes(slug)) {
+    return {
+      slug,
+      tier: 'template',
+      category: 'Category Hub',
+      hasAds: false,
+      index: false,
+      follow: true,
+      reason: 'Category identifier, not a tool page. No ads, noindex.',
+    };
+  }
+
   // Check template AI tools first (most restrictive)
   if (TEMPLATE_AI_TOOLS.includes(slug)) {
     return {
@@ -310,6 +332,7 @@ export function getAllToolClassifications(): ToolClassification[] {
     ...LIMITED_TOOLS,
     ...INDEXED_REFERENCE_PAGES,
     ...NOINDEX_REFERENCE_PAGES,
+    ...CATEGORY_HUB_SLUGS,
   ];
   return allSlugs.map(classifyTool);
 }
