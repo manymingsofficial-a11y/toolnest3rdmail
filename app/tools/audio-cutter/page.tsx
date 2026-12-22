@@ -17,28 +17,25 @@ export default function AudioCutterPage() {
       relatedSlugs={relatedSlugs}
       blurColor="bg-amber-400/20"
       seo={{
-        whatIs: `The Audio Cutter is a free online tool that cuts out unwanted sections from audio files. Upload any audio file (MP3, WAV, OGG, M4A, FLAC), define multiple segments to keep using the intuitive interface, and merge them into a single audio file — all processing happens locally in your browser using FFmpeg.wasm with no uploads, no registration, and no paid APIs. The audio is re-encoded to MP3.`,
+        whatIs: `The Audio Cutter removes sections from an audio file by defining the exact ranges you want to keep. Add one or more time segments in seconds, and the tool extracts each range and joins the kept pieces into a single MP3 file. Cutting is done with stream copy — the audio data is not re-encoded — so an MP3 input keeps its original sound quality.`,
         howTo: [
-          'Upload an audio file (MP3, WAV, OGG, M4A, FLAC) by dragging it into the upload area or clicking to browse.',
-          'Add segments to keep by clicking "Add Segment" and setting start/end times for each section.',
-          'Reorder or remove segments as needed. Segments cannot overlap.',
-          'Click "Cut & Merge Audio" to extract and join the segments using FFmpeg.wasm.',
-          'Preview the result and download it as MP3.',
+          'Drag an audio file into the upload area or click to browse. The file loads into the built-in player and its duration sets the initial segment.',
+          'Adjust the start and end times of Segment 1 in seconds, or click "Add Segment" to keep additional ranges. Times are validated: each segment must start before it ends, stay within the file duration, and segments must not overlap.',
+          'Click "Cut & Merge Audio". Each segment is extracted with FFmpeg\'s stream copy and the pieces are joined in the order you listed them.',
+          'Preview the result in the player on the right, then click "Download MP3" to save it. The download keeps your original file name with a _cut suffix.',
         ],
         benefits: [
-          { title: 'Free and unlimited', description: 'Use this tool as many times as you want, completely free with no sign-up required.' },
-          { title: 'Privacy first', description: 'All processing happens in your browser using FFmpeg.wasm. Your audio never leaves your device.' },
-          { title: 'Multiple segments', description: 'Keep multiple non-overlapping sections and merge them into one audio file in a single operation.' },
-          { title: 'Lossless segment extraction', description: 'Uses stream copy (-c:a copy) so the kept segments retain original quality without re-encoding.' },
-          { title: 'Works on any device', description: 'Fully responsive and works on desktop, tablet, and mobile browsers.' },
+          { title: 'Stream-copy cutting', description: 'Segments are extracted with FFmpeg\'s -c:a copy mode, which moves audio data into the output without re-encoding. Cutting a long file is fast because no audio is decoded and re-compressed.' },
+          { title: 'Keep as many sections as you need', description: 'Define several non-overlapping ranges — for example the intro, the chorus, and the outro of a track — and the tool merges them into one file in the order you listed them.' },
+          { title: 'Exact numeric control', description: 'You enter start and end times in seconds with 0.1 second precision instead of dragging imprecise handles on a waveform.' },
+          { title: 'Nothing is uploaded', description: 'Processing runs in your browser through FFmpeg.wasm (WebAssembly). The file stays on your device.' },
         ],
         faqs: [
-          { q: 'Is the Audio Cutter free to use?', a: 'Yes, it is completely free with no limits, no registration, and no API keys required.' },
-          { q: 'Can I keep multiple separate sections?', a: 'Yes. Add as many segments as you need, and they will be merged in order into a single output audio file.' },
-          { q: 'Does cutting reduce audio quality?', a: 'No. The tool uses FFmpeg stream copy mode, which extracts segments without re-encoding, preserving 100% original quality.' },
-          { q: 'What formats are supported?', a: 'MP3, WAV, OGG, M4A, FLAC input files. Output is MP3 for maximum compatibility.' },
-          { q: 'Is my data sent to a server?', a: 'No. All processing happens locally in your browser. Your input never leaves your device.' },
-          { q: 'Do I need to install any software?', a: 'No. The Audio Cutter runs entirely in your browser with no downloads or plugins required.' },
+          { q: 'Does cutting reduce audio quality?', a: 'For MP3 input, no. The tool uses stream copy, so the original audio data is placed into the output file without re-encoding. The quality is identical to the source.' },
+          { q: 'Can I cut WAV, FLAC, or other formats?', a: 'Segments are copied, not converted, and the output is an MP3 container. If cutting a non-MP3 file fails or sounds wrong, convert it to MP3 with the Audio Converter first, then cut it.' },
+          { q: 'Can I keep the middle section and delete the rest?', a: 'The tool keeps the ranges you define and discards everything else. To keep the middle of a file, define one segment that starts where the unwanted intro ends and ends where the unwanted outro begins.' },
+          { q: 'What do the segment time fields mean?', a: 'Times are in seconds, measured from the start of the file. Use the player to find where a section starts and ends, then enter those values (for example 12.5 to 45.0).' },
+          { q: "Why can't segments overlap?", a: 'Overlapping ranges are ambiguous — the same audio would appear twice in the output. The tool validates your ranges and reports the offending segment number before processing.' },
         ],
       }}
     >
