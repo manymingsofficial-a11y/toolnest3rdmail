@@ -86,7 +86,7 @@ const STANDARD_TOOLS: string[] = [
   'glassmorphism-generator', 'neumorphism-generator', 'css-button-generator',
   'css-shadow-generator', 'border-radius-generator',
   'word-counter', 'line-counter', 'character-counter', 'text-repeater',
-  'text-reverser', 'remove-extra-spaces', 'remove-duplicate-lines',
+  'text-reverser', 'text-sorter', 'remove-extra-spaces', 'remove-duplicate-lines',
   'find-and-replace', 'text-cleaner', 'text-compare', 'case-converter',
   'lorem-ipsum-generator', 'random-text-generator', 'random-number-generator',
   'random-pin-generator', 'otp-generator', 'password-generator',
@@ -174,10 +174,18 @@ const REDIRECTED_AI_TOOLS: string[] = [
   'ai-etsy-product-description-generator', 'ai-ebay-listing-generator',
 ];
 
-// Tools with limited functionality — still useful and indexable, but no ads
-// (these have honest descriptions of their limitations)
+// Tools with limited functionality or generic (templated) page content —
+// still useful and indexable, but no ads until the page has sufficient unique content.
 const LIMITED_TOOLS: string[] = [
   'pdf-protect', 'png-to-svg', 'ip-address-checker',
+  // Generic template page content; duplicated functionality (audio-cutter/audio-trimmer)
+  'mp3-cutter',
+  // Real functionality (WebCrypto AES-GCM) but generic template page content
+  'password-encryptor', 'password-decryptor',
+  // Real functionality (base64url / HMAC) but generic template page content
+  'jwt-decoder', 'jwt-encoder',
+  // Real browser Web Speech API tools but generic template page content
+  'text-to-speech', 'speech-to-text',
 ];
 
 // Public site pages - no ads, indexed (listed in sitemap, metadata index: true)
